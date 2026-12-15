@@ -1,0 +1,3 @@
+# Este proyecto utiliza únicamente la biblioteca estándar de Python 3
+# (csv, json, re, abc, pathlib, math, argparse, unittest, tempfile).
+# No requiere dependencias externas.
