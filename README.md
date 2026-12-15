@@ -24,8 +24,6 @@ ISRC (International Standard Recording Code) tiene el siguiente formato: 2 letra
 BPM sólo acepta enteros
 Filas inválidas o duplicadas se guardan en rechazos.csv
 
-
-
 test con csv, 20 minutos y género House:
 python -m src.main --entrada data/canciones.csv --limite 20 --genero House
 
@@ -39,3 +37,5 @@ filtros:
 --bpm-min <int>
 --bpm-max <int>
 
+pruebas:
+python -m unittest discover -s tests -v
