@@ -1,0 +1,61 @@
+isrc,titulo,artista,genero,bpm,duracion
+ARABC2400001,Noche en Rosario,Luna Beat,House,124,04:15
+USXYZ2400002,Neon Pulse,Volt & Spark,Tech House,128,05:10
+GBDEF2400003,Midnight Drive,Echoes,Techno,134,06:05
+DEGHI2400004,Berlin Fog,Klangwerk,Techno,136,05:45
+ESJKL2400005,Sol de Verano,Mar Solis,Nu Disco,118,03:50
+FRMNO2400006,Paris Lights,Claire V,House,122,04:30
+ARPQR2400007,Ritmo Sur,Mateo Bass,Reggaeton,96,03:12
+USSTU2400008,City Skyline,Apex Duo,Pop,115,03:28
+GBVWX2400009,Subway Rush,Breakline,Drum and Bass,172,04:40
+DEYZA2400010,Stahlwerk,Kraft Nord,Techno,138,06:20
+ARBCD2400011,Brisa del Paraná,Luna Beat,House,125,04:05
+USEFG2400012,Electric Love,Nova Star,Pop,120,03:35
+GBHIJ2400013,Velvet Groove,The Vinyls,Nu Disco,116,04:18
+ESKLM2400014,Costa Brava,Solares,Tech House,127,05:02
+FRNOP2400015,Eiffel Shadow,Jean Luc,House,123,04:50
+ARQRS2400016,Fuego Lento,Mateo Bass,Reggaeton,94,03:05
+USTUV2400017,Laser Beam,Volt & Spark,Tech House,129,05:18
+GBWXY2400018,London Rain,Breakline,Drum and Bass,174,04:55
+DEZAB2400019,Nachtzug,Klangwerk,Techno,135,06:12
+ARCDE2400020,Atardecer Pop,Cami R,Pop,112,03:18
+USFGH2400021,Golden Hour,The Vinyls,Nu Disco,119,04:00
+GBIJK2400022,Deep Bassline,Echoes,Tech House,126,05:25
+ESLMN2400023,Fiesta Nocturna,Mar Solis,House,124,04:12
+FRPQW2400024,Mirage,Claire V,Nu Disco,117,03:55
+ARSTU2400025,Pista Central,DJ Viento,Tech House,128,05:08
+USVWX2400026,Starlight,Nova Star,Pop,121,03:42
+GBYZA2400027,Hyperdrive,Breakline,Drum and Bass,170,04:33
+DEBCD2400028,Industrial,Kraft Nord,Techno,140,05:50
+AREFG2400029,Baila Conmigo,Mateo Bass,Reggaeton,98,03:20
+USHIJ2400030,Club Tropicana,Apex Duo,House,122,04:22
+GBKLM2400031,Acid Rain,Echoes,Techno,133,05:40
+ESNOP2400032,Ritmo Latino,Solares,Reggaeton,95,03:15
+FRQRS2400033,Disco Fever,Jean Luc,Nu Disco,120,04:10
+ARTUV2400034,Horizonte,Luna Beat,House,126,04:45
+USWXY2400035,Voltage,Volt & Spark,Tech House,130,05:12
+GBZAB2400036,Fast Lane,Breakline,Drum and Bass,175,04:28
+DECDE2400037,Minimal Echo,Klangwerk,Techno,132,06:00
+ARFGH2400038,Cielo Abierto,Cami R,Pop,114,03:30
+USIJK2400039,Sunset Funk,The Vinyls,Nu Disco,115,04:08
+GBLMN2400040,Warehouse,Echoes,Tech House,127,05:30
+ESOPQ2400041,Ola Marina,Mar Solis,House,123,04:19
+FRRST2400042,Velours,Claire V,Pop,118,03:40
+ARUVW2400043,Callejeando,Mateo Bass,Reggaeton,97,03:08
+USXYZ2400044,Cybernetic,Volt & Spark,Techno,137,05:55
+GBABC2400045,Jungle Beat,Breakline,Drum and Bass,173,04:50
+DEDEF2400046,Kalt,Kraft Nord,Techno,139,06:10
+ARGHI2400047,Tarde de Sol,DJ Viento,Nu Disco,118,03:58
+USJKL2400048,Summer Pop,Nova Star,Pop,122,03:25
+GBMNO2400049,Underground,Echoes,Tech House,129,05:15
+ESPQR2400050,Noche Clara,Solares,House,124,04:36
+FRSTU2400051,Etoile,Jean Luc,Nu Disco,116,04:02
+ARVWX2400052,Último Track,Luna Beat,House,125,04:40
+INVALIDO-123,Error Formato ISRC,Artista X,House,124,03:45
+ARABC2400001,Pista Duplicada,Luna Beat,House,124,04:15
+USERR2400055,,Sin Titulo Band,Pop,118,03:20
+GBERR2400056,Sin Artista,,Techno,132,05:00
+ESERR2400057,Segundos Inválidos,Solares,House,124,03:75
+FRERR2400058,Duración Cero,Claire V,Nu Disco,118,00:00
+DEERR2400059,BPM Fuera de Rango,Klangwerk,Techno,350,05:10
+ARERR2400060,BPM Texto Inválido,DJ Viento,House,rapido,04:00
