@@ -1,3 +1,7 @@
+import csv
+import json
+import math
+from pathlib import Path
 import re
 
 CAMPOS_REQUERIDOS = ("isrc", "titulo", "artista", "genero", "bpm", "duracion")
@@ -121,3 +125,147 @@ def limpiar_datos(registros: list[dict]) -> tuple[list[dict], list[dict]]:
         )
 
     return validos, rechazos
+
+def formatear_mm_ss(total_segundos: int) -> str:
+    minutos, segundos = divmod(total_segundos, 60)
+    return f"{minutos:02d}:{segundos:02d}"
+
+
+class Setlist:
+
+    def __init__(self, limite_minutos: int) -> None:
+        if type(limite_minutos) is not int or limite_minutos <= 0:
+            raise ValueError("El límite de duración debe ser un entero positivo en minutos.")
+        self.limite_minutos = limite_minutos
+        self.limite_segundos = limite_minutos * 60
+        self._pistas: list[dict] = []
+        self._isrc_incluidos: set[str] = set()
+        self._duracion_total_seg = 0
+
+    def agregar_pista(self, pista: dict) -> bool:
+        isrc = pista["isrc"]
+        duracion_seg = pista["duracion_seg"]
+
+        if isrc in self._isrc_incluidos:
+            return False
+        if self._duracion_total_seg + duracion_seg > self.limite_segundos:
+            return False
+
+        self._pistas.append(dict(pista))
+        self._isrc_incluidos.add(isrc)
+        self._duracion_total_seg += duracion_seg
+        return True
+
+    def pistas(self) -> list[dict]:
+        return [dict(p) for p in self._pistas]
+
+    def duracion_total_seg(self) -> int:
+        return self._duracion_total_seg
+
+    def tiempo_restante_seg(self) -> int:
+        return self.limite_segundos - self._duracion_total_seg
+
+    def bpm_promedio(self) -> float | None:
+        if not self._pistas:
+            return None
+        return sum(p["bpm"] for p in self._pistas) / len(self._pistas)
+
+    def resumen(self) -> dict:
+        promedio = self.bpm_promedio()
+        return {
+            "cantidad_pistas": len(self._pistas),
+            "limite_minutos": self.limite_minutos,
+            "duracion_total_seg": self._duracion_total_seg,
+            "duracion_total": formatear_mm_ss(self._duracion_total_seg),
+            "tiempo_restante": formatear_mm_ss(self.tiempo_restante_seg()),
+            "bpm_promedio": round(promedio, 2) if promedio is not None else None,
+            "generos": sorted({p["genero"] for p in self._pistas}),
+        }
+
+def filtrar_pistas(
+    pistas: list[dict],
+    genero: str | None = None,
+    artista: str | None = None,
+    bpm_min: int | None = None,
+    bpm_max: int | None = None,
+) -> list[dict]:
+    if bpm_min is not None and type(bpm_min) is not int:
+        raise ValueError("bpm_min debe ser un entero.")
+    if bpm_max is not None and type(bpm_max) is not int:
+        raise ValueError("bpm_max debe ser un entero.")
+    if bpm_min is not None and bpm_max is not None and bpm_min > bpm_max:
+        raise ValueError("bpm_min no puede ser mayor que bpm_max.")
+
+    genero_norm = genero.strip().lower() if genero else None
+    artista_norm = artista.strip().lower() if artista else None
+
+    resultado = []
+    for pista in pistas:
+        if genero_norm and pista["genero"].lower() != genero_norm:
+            continue
+        if artista_norm and artista_norm not in pista["artista"].lower():
+            continue
+        if bpm_min is not None and pista["bpm"] < bpm_min:
+            continue
+        if bpm_max is not None and pista["bpm"] > bpm_max:
+            continue
+        resultado.append(dict(pista))
+    return resultado
+
+def armar_setlist(
+    pistas: list[dict],
+    limite_minutos: int,
+    genero: str | None = None,
+    artista: str | None = None,
+    bpm_min: int | None = None,
+    bpm_max: int | None = None,
+) -> Setlist:
+    candidatas = filtrar_pistas(
+        pistas,
+        genero=genero,
+        artista=artista,
+        bpm_min=bpm_min,
+        bpm_max=bpm_max,
+    )
+
+    candidatas.sort(key=lambda p: (p["bpm"], p["duracion_seg"], p["isrc"]))
+
+    setlist = Setlist(limite_minutos)
+
+    for pista in candidatas:
+        setlist.agregar_pista(pista)
+    return setlist
+
+def verificar_setlist(setlist: Setlist) -> None:
+    pistas = setlist.pistas()
+    isrcs = [p["isrc"] for p in pistas]
+
+    if len(isrcs) != len(set(isrcs)):
+        raise ValueError("El setlist contiene códigos ISRC duplicados.")
+    if setlist.duracion_total_seg() > setlist.limite_segundos:
+        raise ValueError("El setlist excede el límite de tiempo permitido.")
+    promedio = setlist.bpm_promedio()
+    if promedio is not None and not math.isfinite(promedio):
+        raise ValueError("El BPM promedio no es un número finito válido.")
+
+def guardar_resultado(setlist: Setlist, ruta_salida: Path | str) -> None:
+    ruta = Path(ruta_salida)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+
+    contenido = {
+        "resumen": setlist.resumen(),
+        "pistas": setlist.pistas(),
+    }
+
+    with ruta.open(mode="w", encoding="utf-8") as archivo:
+        json.dump(contenido, archivo, ensure_ascii=False, indent=2, allow_nan=False)
+
+def guardar_rechazos(rechazos: list[dict], ruta_rechazos: Path | str) -> None:
+    ruta = Path(ruta_rechazos)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    campos = ["registro", "isrc", "titulo", "motivo"]
+
+    with ruta.open(mode="w", encoding="utf-8", newline="") as archivo:
+        escritor = csv.DictWriter(archivo, fieldnames=campos)
+        escritor.writeheader()
+        escritor.writerows(rechazos)
