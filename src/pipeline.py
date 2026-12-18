@@ -12,8 +12,6 @@ PATRON_ISRC = re.compile(r"[A-Z]{2}[A-Z0-9]{3}[0-9]{2}[0-9]{5}")
 PATRON_DURACION = re.compile(r"[0-9]{1,2}:[0-9]{2}")
 
 def validar_esquema(registros: list[dict]) -> None:
-    if not isinstance(registros, list):
-        raise ValueError("Los registros deben recibirse como una lista.")
 
     for indice, fila in enumerate(registros, start=1):
         if not isinstance(fila, dict):

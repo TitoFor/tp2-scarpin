@@ -103,7 +103,6 @@ class TestDJMixer(unittest.TestCase):
         self.assertIsNone(setlist_vacio.bpm_promedio())
 
     def test_propiedades_invariantes_y_equivalencia_csv_json(self) -> None:
-        """Comprueba equivalencia exacta CSV vs JSON y propiedades del setlist."""
         raiz = Path(__file__).resolve().parent.parent
         datos_csv = FuenteCSV().cargar(raiz / "data" / "canciones.csv")
         datos_json = FuenteJSON().cargar(raiz / "data" / "canciones.json")

@@ -95,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(
             f"Setlist generado: {resumen['cantidad_pistas']} pistas | "
-            f"Duración: {resumen['duracion_total']} / {resumen['limite_minutos']:02d}:00 min | "
+            f"Duración: {resumen['duracion_total']} / {resumen['limite_minutos']:02d}min | "
             f"BPM promedio: {resumen['bpm_promedio']} BPM"
         )
     print(f"Salidas guardadas en '{args.salida}' y '{args.rechazos}'.")
